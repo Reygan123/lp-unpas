@@ -53,7 +53,15 @@ defineEmits(['click']);
           <span class="line-clamp-3" v-html="sanitizeHtml(description)"></span>
         </TextBody>
       </div>
-      <TextBody class="hover:text-Color-FH transition-colors cursor-pointer">Lihat Acara ></TextBody>
+      <a
+        href="https://www.instagram.com/reel/De0LtFETR_3/?utm_source=ig_web_copy_link&mdxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block"
+        @click.stop
+      >
+        <TextBody class="hover:text-Color-FH transition-colors cursor-pointer">Lihat Acara ></TextBody>
+      </a>
     </div>
   </div>
 </template>

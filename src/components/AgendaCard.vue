@@ -51,9 +51,17 @@ onMounted(() => {
         <TextBody class="line-clamp-1"><span class="mt-5 [&_ol]:list-decimal [&_ul]:list-disc [&_li]:ml-6"
             v-html="sanitizeHtml(deskripsi || 'Deskripsi Acara')"></span></TextBody>
       </div>
+      <a
+        href="https://www.instagram.com/reel/De0LtFETR_3/?utm_source=ig_web_copy_link&mdxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block"
+        @click.stop
+      >
       <div class="w-fit md:w-1/2 lg:w-1/3 xl:w-1/4">
-        <InteractiveHoverButton @click="navigateToDetail(slug || '')" class="w-fit md:w-full" :padding="'py-3 px-6 lg:py-4 lg:px-6'" :text="'Selengkapnya'"></InteractiveHoverButton>
+        <InteractiveHoverButton class="w-fit md:w-full" :padding="'py-3 px-6 lg:py-4 lg:px-6'" :text="'Selengkapnya'"></InteractiveHoverButton>
       </div>
+      </a>
     </div>
   </div>
 </template>

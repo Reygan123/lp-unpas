@@ -27,10 +27,12 @@ const getBannerImageUrl = (image: string) => {
 const closePopup = () => {
   isVisible.value = false;
   try {
-    sessionStorage.setItem('has_seen_popup_banner', 'true');
+    sessionStorage.removeItem('has_seen_popup_banner');
     if (dontShowToday.value) {
-      const tomorrow = Date.now() + 24 * 60 * 60 * 1000;
-      localStorage.setItem('popup_banner_hide_until', String(tomorrow));
+      // Sembunyikan sampai akhir hari ini (23:59:59)
+      const endOfDay = new Date();
+      endOfDay.setHours(23, 59, 59, 999);
+      localStorage.setItem('popup_banner_hide_until', String(endOfDay.getTime()));
     }
   } catch (e) {
     // ignore storage errors
@@ -59,13 +61,17 @@ watch(isVisible, (val) => {
 
 onMounted(async () => {
   try {
-    // Cek apakah sudah pernah ditutup dalam sesi ini
-    const hasSeenThisSession = sessionStorage.getItem('has_seen_popup_banner');
-    if (hasSeenThisSession) return;
+    sessionStorage.removeItem('has_seen_popup_banner');
 
     // Cek apakah user mencentang 'jangan tampilkan hari ini'
     const hideUntil = localStorage.getItem('popup_banner_hide_until');
-    if (hideUntil && Number(hideUntil) > Date.now()) return;
+    if (hideUntil) {
+      if (Number(hideUntil) > Date.now()) {
+        return;
+      } else {
+        localStorage.removeItem('popup_banner_hide_until');
+      }
+    }
 
     const response = await PopupBannerService.getBanner();
     if (response.data && response.data.active && response.data.data) {
@@ -93,12 +99,12 @@ onMounted(async () => {
         <Transition name="scale">
           <div
             v-if="isVisible"
-            class="relative bg-white rounded-2xl shadow-2xl w-[95vw] sm:w-[90vw] md:w-[88vw] max-w-lg sm:max-w-2xl md:max-w-4xl lg:max-w-5xl xl:max-w-6xl max-h-[92vh] flex flex-col overflow-hidden border border-white/20 animate-in"
+            class="relative bg-white rounded-2xl shadow-2xl w-fit max-w-[92vw] sm:max-w-lg md:max-w-xl lg:max-w-2xl max-h-[92vh] flex flex-col overflow-hidden border border-white/20 animate-in"
           >
             <!-- Tombol Close (X) -->
             <button
               @click="closePopup"
-              class="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center transition-all shadow-lg hover:scale-110 backdrop-blur-sm"
+              class="absolute top-3.5 right-3.5 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center transition-all shadow-lg hover:scale-110 backdrop-blur-sm"
               aria-label="Tutup Banner"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -115,7 +121,7 @@ onMounted(async () => {
               <img
                 :src="getBannerImageUrl(banner.image)"
                 :alt="banner.title"
-                class="w-full h-auto max-h-[80vh] object-contain mx-auto transition-transform duration-300 group-hover:scale-[1.008]"
+                class="block w-auto h-auto max-h-[75vh] sm:max-h-[78vh] max-w-full object-contain mx-auto transition-transform duration-300 group-hover:scale-[1.008]"
               />
 
               <!-- Hover Link Badge jika ada tautan -->
@@ -131,19 +137,19 @@ onMounted(async () => {
             </div>
 
             <!-- Footer Pop-up: Checkbox Jangan tampilkan lagi & Tombol Tutup -->
-            <div class="px-4 py-2.5 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs text-gray-600">
-              <label class="inline-flex items-center gap-2 cursor-pointer select-none hover:text-gray-900">
+            <div class="px-4 py-2.5 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs text-gray-600 gap-4 min-w-[280px]">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none hover:text-gray-900 shrink-0">
                 <input
                   type="checkbox"
                   v-model="dontShowToday"
                   class="rounded border-gray-300 text-colorPrimary focus:ring-colorPrimary"
                 />
-                <span>Jangan tampilkan lagi hari ini</span>
+                <span class="whitespace-nowrap">Jangan tampilkan lagi hari ini</span>
               </label>
 
               <button
                 @click="closePopup"
-                class="font-medium text-gray-500 hover:text-gray-800 transition-colors px-2 py-1"
+                class="font-medium text-gray-500 hover:text-gray-800 transition-colors px-2 py-1 shrink-0"
               >
                 Tutup
               </button>
