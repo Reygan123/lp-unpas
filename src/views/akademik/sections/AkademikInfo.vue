@@ -25,10 +25,14 @@ const props = defineProps<{
         </div>
 
         <div class="flex-1 divide-y divide-outline">
-          <div
+          <a
             v-for="item in props.pengumuman"
             :key="item.id"
+            :href="item.link || undefined"
+            :target="item.link ? '_blank' : undefined"
+            :rel="item.link ? 'noopener noreferrer' : undefined"
             class="flex gap-4 py-4 first:pt-0"
+            :class="item.link ? 'cursor-pointer hover:text-colorPrimary focus-visible:outline-2 focus-visible:outline-colorPrimary' : ''"
           >
             <div class="flex flex-col items-center leading-none shrink-0 w-10">
               <span class="text-colorPrimary font-sora font-bold text-[1.125rem]">{{ new Date(item.tanggal_publikasi).getDate().toString().padStart(2, '0') }}</span>
@@ -42,7 +46,7 @@ const props = defineProps<{
                 {{ item.kategori.charAt(0).toUpperCase() + item.kategori.slice(1) }} &nbsp;|&nbsp; {{ new Date(item.tanggal_publikasi).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) }}
               </p>
             </div>
-          </div>
+          </a>
 
           <div
             v-if="!props.pengumuman || props.pengumuman.length === 0"

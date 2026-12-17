@@ -32,6 +32,7 @@ defineProps<{
           :lokasi="agenda.location"
           :gambar="getImageUrl(agenda.image)"
           :deskripsi="agenda.description"
+          :link="agenda.register_link"
           :index="index"
           :slug="agenda.slug || ''"
         />

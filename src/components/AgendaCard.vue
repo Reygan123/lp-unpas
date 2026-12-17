@@ -15,6 +15,7 @@ const props = defineProps<{
   lokasi?: string,
   gambar?: string,
   deskripsi?: string,
+  link?: string,
   index?: number
 }>();
 
@@ -52,7 +53,8 @@ onMounted(() => {
             v-html="sanitizeHtml(deskripsi || 'Deskripsi Acara')"></span></TextBody>
       </div>
       <a
-        href="https://www.instagram.com/reel/De0LtFETR_3/?utm_source=ig_web_copy_link&mdxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
+        v-if="link"
+        :href="link"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-block"

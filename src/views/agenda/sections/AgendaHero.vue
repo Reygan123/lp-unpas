@@ -99,7 +99,7 @@ defineProps<{
           </div>
 
           <div class="w-fit">
-            <a :href="agenda[0]?.register_link" class="your-button-styles">
+            <a v-if="agenda[0]?.register_link" :href="agenda[0].register_link" target="_blank" rel="noopener noreferrer" @click.stop>
               <InteractiveHoverButton :text="'Daftar Sekarang'"></InteractiveHoverButton>
             </a>
           </div>

@@ -66,10 +66,14 @@ const filteredPengumuman = computed(() => {
     </div>
 
     <div v-else class="flex-1 divide-y divide-outline">
-      <div
+      <a
         v-for="item in filteredPengumuman"
         :key="item.id"
+        :href="item.link || undefined"
+        :target="item.link ? '_blank' : undefined"
+        :rel="item.link ? 'noopener noreferrer' : undefined"
         class="flex gap-3 py-4 first:pt-0"
+        :class="item.link ? 'cursor-pointer hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-colorPrimary' : ''"
       >
         <div class="w-9 h-9 rounded-lg bg-colorPrimary/10 flex items-center justify-center shrink-0">
           <component :is="Pin" class="w-4 h-4 text-colorPrimary" />
@@ -96,7 +100,7 @@ const filteredPengumuman = computed(() => {
           <span class="text-colorPrimary text-xs font-semibold">{{ new Date(item.tanggal_publikasi).toLocaleString('id-ID', { month: 'short' }).toUpperCase() }}</span>
           <span class="text-desc text-[10px]">{{ new Date(item.tanggal_publikasi).getFullYear() }}</span>
         </div>
-      </div>
+      </a>
     </div>
 
     <!-- <router-link
